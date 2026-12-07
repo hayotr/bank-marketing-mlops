@@ -7,7 +7,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder
+from sklearn.preprocessing import OneHotEncoder, RobustScaler, StandardScaler, TargetEncoder
 
 NUMERIQUES = [
     "age",
@@ -32,7 +32,7 @@ CATEGORIELLES = [
     "tranche_age",
 ]
 
-SCALERS = {"standard": StandardScaler}
+SCALERS = {"standard": StandardScaler, "robust": RobustScaler}
 MODELES = ["logreg", "hgb", "rf", "knn"]
 
 
