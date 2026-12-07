@@ -1,13 +1,17 @@
+from pathlib import Path
+
 import pandera.pandas as pa
 import pytest
 
 from mlops_projet.data.load import load_bank_data
 from mlops_projet.data.schema import validate_bank_data
 
+SAMPLE = Path(__file__).parent / "data" / "bank_sample.csv"
+
 
 @pytest.fixture
 def df():
-    return load_bank_data()
+    return load_bank_data(SAMPLE)
 
 
 def test_donnees_valides(df):
