@@ -31,6 +31,7 @@ def test_meme_calcul_entrainement_et_prediction():
     prediction = build_features(pd.DataFrame([client]))
     pd.testing.assert_frame_equal(entrainement, prediction)
 
+
 def test_a_un_pret():
     features = build_features(load_bank_data())
     assert set(features["a_un_pret"]) == {0, 1}
