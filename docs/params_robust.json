@@ -1,0 +1,16 @@
+{
+  "logreg": {
+    "C": 1
+  },
+  "hgb": {
+    "learning_rate": 0.1,
+    "max_depth": null
+  },
+  "rf": {
+    "max_depth": 8,
+    "n_estimators": 300
+  },
+  "knn": {
+    "n_neighbors": 51
+  }
+}
