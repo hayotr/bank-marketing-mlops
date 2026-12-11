@@ -20,6 +20,7 @@ from mlops_projet.models.split import SEED, TEST_SIZE, VAL_SIZE, decouper
 from mlops_projet.models.threshold import cout, meilleur_seuil, tableau_seuils
 
 DATA = Path("data/bank-full.csv")
+MODEL_NAME = "bank-marketing"  # le nom du modèle dans le registre
 
 
 def git(*args):
@@ -38,6 +39,10 @@ def lire_arguments():
 
 def main():
     args = lire_arguments()
+
+    dirty = bool(git("status", "--porcelain"))
+    if args.register and dirty:  # un candidat à la prod vient d'un code commité
+        raise SystemExit("Refusé : commitez d'abord avant --register.")
 
     params = {}
     if args.best:
@@ -88,7 +93,8 @@ def main():
             {
                 "data_md5": hashlib.md5(DATA.read_bytes()).hexdigest(),
                 "git_commit": git("rev-parse", "HEAD"),
-                "git_dirty": str(bool(git("status", "--porcelain"))),
+                "git_dirty": str(dirty),
+                "candidat": str(args.register),
             }
         )
 
@@ -102,7 +108,7 @@ def main():
                 name="model",
                 signature=infer_signature(X_val, proba_val),
                 serialization_format="cloudpickle",
-                registered_model_name="bank-marketing" if args.register else None,
+                registered_model_name=MODEL_NAME if args.register else None,
             )
 
     print(f"{args.model}-{args.scaler} : seuil={seuil} cout_val={cout_val} cout_test={cout_test}")
