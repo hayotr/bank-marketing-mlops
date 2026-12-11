@@ -1,6 +1,7 @@
 """Découpage 60 / 20 / 20, stratifié, avec une graine fixe."""
 
 from sklearn.model_selection import train_test_split
+import os
 
 SEED = 42
 TEST_SIZE = 0.2
